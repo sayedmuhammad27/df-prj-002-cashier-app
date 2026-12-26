@@ -1,39 +1,107 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cashier App</title>
+    <title>DEVFORGE Cashier App (DF-PRJ-002)</title>
     <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Cashier App</h1>
+    <div class="app-shell">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">DF-PRJ-002 · Point of Sale</p>
+                <h1>Cashier App</h1>
+            </div>
+            <div class="kpi-row">
+                <div class="kpi-card">
+                    <span>Transaksi Hari Ini</span>
+                    <strong id="kpi-count">0</strong>
+                </div>
+                <div class="kpi-card">
+                    <span>Omzet Hari Ini</span>
+                    <strong id="kpi-revenue">Rp 0</strong>
+                </div>
+            </div>
         </header>
-        <main>
-            <section class="product-grid">
-                <h2>Product Catalog</h2>
-                <input type="text" id="search" placeholder="Search products...">
-                <ul id="product-list"></ul>
+
+        <div class="tab-bar" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="pos" role="tab" aria-selected="true">Kasir (POS)</button>
+            <button type="button" class="tab-btn" data-tab="history" role="tab" aria-selected="false">Riwayat Penjualan</button>
+        </div>
+
+        <main id="tab-pos" class="pos-layout">
+            <section class="panel">
+                <div class="panel-head">
+                    <h2>Katalog Produk</h2>
+                    <span id="product-count" class="badge">0 item</span>
+                </div>
+                <div class="filter-row">
+                    <input type="text" id="search" placeholder="Cari produk..." aria-label="Cari produk">
+                    <div id="category-filters" class="chip-row"></div>
+                </div>
+                <div id="product-list" class="product-grid"></div>
             </section>
-            <section class="cart">
-                <h2>Shopping Cart</h2>
-                <ul id="cart-list"></ul>
-                <button id="checkout">Checkout</button>
-            </section>
-            <section class="payment">
-                <h2>Payment</h2>
-                <input type="number" id="amount" placeholder="Amount">
-                <button id="pay">Pay</button>
-            </section>
-            <section class="receipt">
-                <h2>Receipt</h2>
-                <div id="receipt-container"></div>
-                <button id="print-receipt">Print Receipt</button>
+
+            <section class="panel cart-panel">
+                <div class="panel-head">
+                    <h2>Keranjang</h2>
+                    <button type="button" id="clear-cart" class="btn-ghost">Kosongkan</button>
+                </div>
+
+                <ul id="cart-list" class="cart-list"></ul>
+                <p id="cart-empty" class="empty-msg">Belum ada item. Klik produk di sebelah kiri untuk menambahkan.</p>
+
+                <div class="adjust-grid">
+                    <label>
+                        <span>Diskon (%)</span>
+                        <input type="number" id="discount" min="0" max="100" value="0">
+                    </label>
+                    <label>
+                        <span>Pajak / PPN (%)</span>
+                        <input type="number" id="tax" min="0" max="50" value="11">
+                    </label>
+                </div>
+
+                <dl class="totals">
+                    <div><dt>Subtotal</dt><dd id="subtotal-val">Rp 0</dd></div>
+                    <div><dt>Diskon</dt><dd id="discount-val">-Rp 0</dd></div>
+                    <div><dt>Pajak</dt><dd id="tax-val">Rp 0</dd></div>
+                    <div class="grand"><dt>Total Bayar</dt><dd id="total-val">Rp 0</dd></div>
+                </dl>
+
+                <div class="payment-box">
+                    <label for="amount">Uang Diterima (Rp)</label>
+                    <input type="number" id="amount" min="0" step="1000" placeholder="Contoh: 100000">
+                    <div class="quick-cash">
+                        <button type="button" data-cash="exact" class="chip-btn">Uang Pas</button>
+                        <button type="button" data-cash="50000" class="chip-btn">50rb</button>
+                        <button type="button" data-cash="100000" class="chip-btn">100rb</button>
+                        <button type="button" data-cash="200000" class="chip-btn">200rb</button>
+                    </div>
+                    <p id="change" class="change-line">Kembalian: Rp 0</p>
+                </div>
+
+                <p id="status-msg" class="status-msg hidden" role="status"></p>
+
+                <div class="action-row">
+                    <button type="button" id="pay" class="btn-primary">Bayar &amp; Simpan</button>
+                    <button type="button" id="print-receipt" class="btn-secondary">Cetak Struk</button>
+                </div>
+
+                <div id="receipt-container" class="receipt-box hidden"></div>
             </section>
         </main>
+
+        <section id="tab-history" class="panel hidden">
+            <div class="panel-head">
+                <h2>Riwayat Transaksi Hari Ini</h2>
+                <button type="button" id="clear-history" class="btn-ghost">Reset Riwayat</button>
+            </div>
+            <div id="history-list" class="history-list"></div>
+        </section>
     </div>
+
     <script src="./app.js"></script>
 </body>
 </html>
