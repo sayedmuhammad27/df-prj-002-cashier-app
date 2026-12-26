@@ -1,0 +1,65 @@
+/* Complete modern dark obsidian responsive CSS */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #0B0C10;
+    color: #F4F4F5;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    background-color: #161922;
+    color: #F4F4F5;
+    padding: 10px 0;
+    text-align: center;
+}
+
+h1 {
+    margin: 0;
+}
+
+.product-grid, .cart, .payment, .receipt {
+    margin-bottom: 20px;
+}
+
+.product-grid h2, .cart h2, .payment h2, .receipt h2 {
+    color: #FB923C;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li {
+    background-color: #161922;
+    color: #F4F4F5;
+    padding: 10px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+}
+
+button {
+    background-color: #FB923C;
+    color: #F4F4F5;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #FB6C39;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+}

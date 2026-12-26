@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cashier App</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Cashier App</h1>
+        </header>
+        <main>
+            <section class="product-grid">
+                <h2>Product Catalog</h2>
+                <input type="text" id="search" placeholder="Search products...">
+                <ul id="product-list"></ul>
+            </section>
+            <section class="cart">
+                <h2>Shopping Cart</h2>
+                <ul id="cart-list"></ul>
+                <button id="checkout">Checkout</button>
+            </section>
+            <section class="payment">
+                <h2>Payment</h2>
+                <input type="number" id="amount" placeholder="Amount">
+                <button id="pay">Pay</button>
+            </section>
+            <section class="receipt">
+                <h2>Receipt</h2>
+                <div id="receipt-container"></div>
+                <button id="print-receipt">Print Receipt</button>
+            </section>
+        </main>
+    </div>
+    <script src="./app.js"></script>
+</body>
+</html>
